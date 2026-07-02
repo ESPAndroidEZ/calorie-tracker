@@ -1,0 +1,11 @@
+# Proxy cloud-sync requests through this site, so the browser sees
+# them as same-origin (no CORS issues with jsonblob.com).
+#
+# - POST /cloud-api          -> https://jsonblob.com/api/jsonBlob   (create)
+# - PUT  /cloud-api/<id>     -> https://jsonblob.com/api/jsonBlob/<id>  (update)
+# - GET  /cloud-api/<id>     -> https://jsonblob.com/api/jsonBlob/<id>  (read)
+#
+# 200 status = "rewrite/proxy" rather than "redirect".
+
+/cloud-api      https://jsonblob.com/api/jsonBlob          200
+/cloud-api/*    https://jsonblob.com/api/jsonBlob/:splat   200
